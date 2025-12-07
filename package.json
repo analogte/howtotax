@@ -14,7 +14,7 @@
     "react-cool-dimensions": "^2.0.1",
     "react-dom": "^17.0.2",
     "react-resize-detector": "^6.6.4",
-    "react-scripts": "4.0.3",
+    "react-scripts": "^5.0.1",
     "react-slider": "^1.1.4",
     "styled-components": "^5.2.3",
     "web-vitals": "^1.0.1"
