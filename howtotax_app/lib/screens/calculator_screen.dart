@@ -6,6 +6,8 @@ import '../providers/tax_provider.dart';
 import '../widgets/money_input_field.dart';
 import '../widgets/tax_summary_card.dart';
 import '../widgets/tax_bracket_chart.dart';
+import '../widgets/tax_visualization_chart.dart';
+import '../widgets/net_income_equation.dart';
 import '../utils/formatters.dart';
 import 'result_screen.dart';
 

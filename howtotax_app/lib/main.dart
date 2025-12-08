@@ -6,7 +6,9 @@ import 'theme/app_theme.dart';
 import 'providers/tax_provider.dart';
 import 'services/storage_service.dart';
 import 'services/notification_service.dart';
+import 'screens/cover_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/calculator_screen.dart';
 
 void main() async {
   // Ensure Flutter binding is initialized
@@ -54,13 +56,91 @@ class HowToTaxApp extends StatelessWidget {
         // Theme
         theme: AppTheme.lightTheme,
 
-        // Home screen
-        home: const HomeScreen(),
+        // Start with AppNavigator
+        home: const AppNavigator(),
 
-        // Localization (optional - for future)
-        // localizationsDelegates: [...],
-        // supportedLocales: [...],
+        // Routes
+        routes: {
+          '/home': (context) => const HomeScreen(),
+          '/calculator': (context) => const CalculatorScreen(),
+        },
       ),
+    );
+  }
+}
+
+/// Main navigation controller
+/// Handles transition between cover and main app
+class AppNavigator extends StatefulWidget {
+  const AppNavigator({super.key});
+
+  @override
+  State<AppNavigator> createState() => _AppNavigatorState();
+}
+
+class _AppNavigatorState extends State<AppNavigator> {
+  bool _showCover = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // Check if first launch
+    _checkFirstLaunch();
+  }
+
+  void _checkFirstLaunch() {
+    final isFirstLaunch = StorageService.isFirstLaunch();
+    if (!isFirstLaunch) {
+      // Skip cover for returning users (optional)
+      // setState(() => _showCover = false);
+    }
+  }
+
+  void _startApp() {
+    StorageService.setFirstLaunchDone();
+    setState(() => _showCover = false);
+  }
+
+  void _startWithTutorial() {
+    StorageService.setFirstLaunchDone();
+    setState(() => _showCover = false);
+    // Navigate to calculator with tutorial
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const CalculatorScreen(startWithTutorial: true),
+        ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 500),
+      transitionBuilder: (child, animation) {
+        return FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.05),
+              end: Offset.zero,
+            ).animate(CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeOut,
+            )),
+            child: child,
+          ),
+        );
+      },
+      child: _showCover
+          ? CoverScreen(
+              key: const ValueKey('cover'),
+              onStart: _startApp,
+              onLearn: _startWithTutorial,
+            )
+          : const HomeScreen(key: ValueKey('home')),
     );
   }
 }

@@ -6,6 +6,8 @@ import '../theme/app_theme.dart';
 import '../providers/tax_provider.dart';
 import '../widgets/tax_summary_card.dart';
 import '../widgets/tax_bracket_chart.dart';
+import '../widgets/tax_visualization_chart.dart';
+import '../widgets/net_income_equation.dart';
 import '../utils/formatters.dart';
 
 /// หน้าแสดงผลลัพธ์การคำนวณภาษี
@@ -52,12 +54,35 @@ class ResultScreen extends StatelessWidget {
                     _buildTaxBreakdown(provider),
                     const SizedBox(height: AppSpacing.lg),
 
-                    // Tax bracket chart
+                    // Net income equation
+                    NetIncomeEquation(
+                      income: provider.totalIncome,
+                      expense: provider.totalExpense,
+                      allowance: provider.totalAllowance,
+                      netIncome: provider.netIncome,
+                    ).animate().fadeIn(delay: 150.ms),
+                    const SizedBox(height: AppSpacing.lg),
+
+                    // D3-like visualization chart
+                    SizedBox(
+                      height: 280,
+                      child: TaxVisualizationChart(
+                        netIncome: provider.netIncome,
+                        income: provider.totalIncome,
+                        expense: provider.totalExpense,
+                        allowance: provider.totalAllowance,
+                        tax: provider.totalTax,
+                        showBrackets: true,
+                      ),
+                    ).animate().fadeIn(delay: 200.ms),
+                    const SizedBox(height: AppSpacing.lg),
+
+                    // Tax bracket chart (bar chart)
                     TaxBracketChart(
                       netIncome: provider.netIncome,
                       breakdown: provider.breakdown,
                       totalTax: provider.totalTax,
-                    ).animate().fadeIn(delay: 200.ms),
+                    ).animate().fadeIn(delay: 250.ms),
                     const SizedBox(height: AppSpacing.lg),
 
                     // Suggestions
