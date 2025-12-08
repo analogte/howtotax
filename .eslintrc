@@ -23,6 +23,9 @@
     ],
     "jsx-a11y/label-has-associated-control": [
       "warn"
+    ],
+    "camelcase": [
+      "off"
     ]
   },
   "parser": "@babel/eslint-parser",

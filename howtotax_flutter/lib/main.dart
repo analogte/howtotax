@@ -17,7 +17,7 @@ class HowToTaxApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => TaxState(),
       child: MaterialApp(
-        title: 'HOW TO TAX?',
+        title: 'ภาษีเรื่องง่าย',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         home: const AppNavigator(),
