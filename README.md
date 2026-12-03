@@ -1,5 +1,24 @@
 # HOW TO TAX?: เข้าใจภาษีแบบ "เห็นภาพ"
 
+## สรุปสำหรับทีม (อัปเดต 4 ธ.ค. 2026)
+
+- **คืออะไร:** เว็บอธิบายขั้นบันไดภาษีเงินได้บุคคลธรรมดาแบบเห็นภาพ (สไลเดอร์/กราฟ D3) เป็นโปรเจกต์เว็บยุคแรกก่อนทำแอป Thai Tax Easy
+- **สถานะ:** **ยังไม่ยืนยันว่า deploy อยู่ที่ใดในตอนนี้** · โค้ดหยุดพัฒนา ธ.ค. 2025 · repo ยัง public เพื่ออ้างอิง
+- **เทคโนโลยี:** React (Create React App) · D3 · ไฟล์ static ที่ build แล้ว
+- **รันในเครื่อง (ลองจริงแล้ว ผ่าน):**
+  ```bash
+  npm ci
+  npm start        # เปิด http://localhost:3000
+  npm run build    # build ผ่าน
+  npm test
+  ```
+- **ไฟล์ลับที่ต้องมีแต่ไม่อยู่ใน git:** ไม่พบ — โปรเจกต์นี้ไม่มีไฟล์ env/คีย์
+- **โครงสร้างหลัก:** `src/{components,data,hooks}` · `public/` · ไฟล์ภาพ/psd ของงานออกแบบที่ root
+
+---
+
+## เอกสารเดิม (ต้นฉบับ)
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
